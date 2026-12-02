@@ -1,14 +1,23 @@
+import Hero from "../components/Hero.jsx";
+import ProjectCard from "../components/ProjectCard.jsx";
+import EducationCard from "../components/EducationCard.jsx";
+import { projects } from "../data/projects.js";
+import "./Home.css";
+
 export default function Home() {
+  // Pick each project by its slug, so the order in projects.js doesn't matter
+  const find = (slug) => projects.find((p) => p.slug === slug);
+
   return (
-    <section className="card">
-      <h1>Hi, I'm Priyanuj.</h1>
-      <p style={{ color: "var(--muted)", marginTop: 12 }}>
-        Testing the theme: this text should change colour when you switch.
-      </p>
-      <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
-        <button className="btn btn-primary">Primary button</button>
-        <button className="btn">Secondary button</button>
+    <>
+      <Hero />
+
+      <div className="home-grid">
+        <ProjectCard project={find("evaluation-lab")} className="area-eval" />
+        <ProjectCard project={find("order-tracking-assistant")} className="area-orders" />
+        <ProjectCard project={find("bottleneck-simulator")} className="area-sim" />
+        <EducationCard className="area-edu" />
       </div>
-    </section>
+    </>
   );
 }

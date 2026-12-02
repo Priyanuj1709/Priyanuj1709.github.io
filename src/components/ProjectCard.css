@@ -1,0 +1,60 @@
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  text-decoration: none;
+  color: var(--fg);
+  min-width: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Lift and orange border on hover */
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.project-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.project-summary {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.metric {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.metric strong {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.project-stack {
+  margin-top: auto;   /* pushes the stack line to the bottom of the card */
+  font-size: 13px;
+  color: var(--subtle);
+}

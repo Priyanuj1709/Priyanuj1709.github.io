@@ -242,3 +242,37 @@ main {
     transition: none !important;
   }
 }
+
+/* =========================================
+   8. SHARED SMALL PIECES
+   ========================================= */
+
+/* Hidden visually, but still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Small grey label pill, e.g. "Model evaluation" */
+.chip {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--chip-fg);
+}
+
+/* The little orange square marker */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  flex: none;
+}

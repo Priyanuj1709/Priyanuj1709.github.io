@@ -1,0 +1,85 @@
+/* The "inverse" card: light in dark mode, dark in light mode */
+.edu-card {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.edu-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--inv-muted);
+}
+
+.edu-row {
+  display: flex;
+  flex-direction: column;   /* stacked on phones */
+  gap: 24px;
+  flex: 1;
+}
+
+.edu-degree {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.edu-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.edu-level .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.edu-title {
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.edu-uni {
+  font-size: 14px;
+  color: var(--inv-muted);
+}
+
+/* Orange pills, pinned to the bottom so both line up */
+.edu-pill {
+  align-self: flex-start;
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+}
+
+.edu-divider {
+  height: 1px;
+  background: var(--inv-muted);
+  opacity: 0.35;
+}
+
+/* On wider screens: degrees side by side, with a vertical divider */
+@media (min-width: 900px) {
+  .edu-row { flex-direction: row; }
+  .edu-divider { width: 1px; height: auto; }
+  .edu-title { min-height: 2.3em; }   /* keeps the two university lines level */
+}

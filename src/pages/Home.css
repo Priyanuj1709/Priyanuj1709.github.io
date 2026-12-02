@@ -1,0 +1,24 @@
+/* Phones and tablets: simple wrapping grid */
+.home-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+/* Laptops and up: the zig-zag layout from the design
+   Row 1:  [ Eval Lab (wide)  ][ Orders ]
+   Row 2:  [ Sim ][ Education (wide)    ] */
+@media (min-width: 900px) {
+  .home-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "eval eval orders"
+      "sim  edu  edu";
+    grid-auto-rows: minmax(340px, auto);
+  }
+
+  .area-eval   { grid-area: eval; }
+  .area-orders { grid-area: orders; }
+  .area-sim    { grid-area: sim; }
+  .area-edu    { grid-area: edu; }
+}
