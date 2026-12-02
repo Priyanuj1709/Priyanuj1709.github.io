@@ -1,0 +1,58 @@
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-item {
+  display: flex;
+  flex-wrap: wrap;   /* date goes above the text on phones */
+  gap: 6px 32px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.timeline-when {
+  width: 150px;
+  font-size: 14px;
+  color: var(--subtle);
+}
+
+.timeline-text {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timeline-detail {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* "main": orange bar beside the date, bigger bold titles */
+.timeline-main .timeline-when {
+  font-weight: 600;
+  color: var(--fg);
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+}
+
+.timeline-main .timeline-role {
+  font-family: var(--font-head);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* "quiet": plainer, for the part-time roles */
+.timeline-quiet .timeline-role {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.timeline-quiet .timeline-detail {
+  font-size: 14px;
+}

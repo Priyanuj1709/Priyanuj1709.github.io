@@ -1,0 +1,211 @@
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(28px, 6vw, 56px) clamp(22px, 5vw, 48px);
+}
+
+.about-title {
+  font-size: clamp(32px, 4.5vw, 52px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.about-intro {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 680px;
+}
+
+/* White facts bar (dark in light mode) */
+.facts-bar {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-radius: 20px;
+  padding: 20px clamp(20px, 4vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fact-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--inv-muted);
+}
+
+.fact-value {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Two cards side by side, stacking on phones */
+.about-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.about-block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(24px, 4vw, 32px) clamp(22px, 4vw, 40px);
+}
+
+.about-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-entry-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.about-entry-place {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.about-entry-note {
+  font-size: 14px;
+  color: var(--subtle);
+  margin-top: 4px;
+}
+
+.about-entry-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.about-badge {
+  align-self: flex-start;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Skills */
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 24px 32px;
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-group-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.skill-group-name .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill {
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--chip-line);
+  color: var(--chip-fg);
+}
+
+.skill-large {
+  font-size: 14px;
+  padding: 8px 14px;
+}
+
+/* Other work: quieter dashed box, so it reads as secondary */
+.other-work {
+  background: var(--soft);
+  border: 1px dashed var(--chip-line);
+  border-radius: var(--radius-card);
+}
+
+.other-work-intro {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: -8px;
+}
+
+/* Beyond work: the inverse card */
+.beyond {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.beyond-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--inv-muted);
+}
+
+.beyond-title {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.beyond-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--inv-muted);
+}
+
+/* Full name in the intro: same colour as headings, slightly bolder */
+/* Full name: orange box with square corners, like a name tag */
+.about-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 2px 8px;
+  border-radius: 0;                 /* square corners */
+  white-space: nowrap;              /* keeps your full name on one line */
+}

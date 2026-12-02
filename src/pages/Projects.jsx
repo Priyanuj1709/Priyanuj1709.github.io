@@ -34,7 +34,7 @@ export default function Projects() {
             <button
               key={f}
               type="button"
-              className={`filter ${filter === f ? "is-active" : ""}`}
+              className={`filter ${f === "All" ? "filter-all" : ""} ${filter === f ? "is-active" : ""}`}
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
             >
