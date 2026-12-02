@@ -5,4 +5,5 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/priyanuj-choudhury-13735924b",
   github: "https://github.com/Priyanuj1709",
   cv: "/Priyanuj_Choudhury_CV.pdf",
+  formspreeId:"meagybgo"
 };
