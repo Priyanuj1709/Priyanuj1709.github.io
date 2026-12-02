@@ -1,33 +1,244 @@
+/* =========================================
+   1. COLOURS: one set per theme
+   ========================================= */
+
+/* Dark theme (default) */
+:root,
+[data-theme="dark"] {
+  --bg: #0B0C0F;         /* page background */
+  --card: #16181D;       /* card background */
+  --line: #23262E;       /* borders */
+  --tile: #1D2026;       /* small tiles inside cards */
+  --tile-line: #2A2E37;  /* tile borders */
+  --chip-line: #2E323C;  /* skill pill borders */
+  --soft: #121418;       /* quiet section background */
+  --fg: #ECEEF2;         /* main text */
+  --strong: #FFFFFF;     /* hover text */
+  --muted: #A3A9B6;      /* secondary text */
+  --subtle: #8B92A0;     /* small labels */
+  --chip-fg: #C9CED8;    /* pill text */
+  --ok-bg: #10291B;      /* "Open to work" badge */
+  --ok-fg: #6EE7A0;
+  --inv-bg: #ECEEF2;     /* the light "inverse" cards */
+  --inv-fg: #0B0C0F;
+  --inv-muted: #3D4250;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg: #F4F5F7;
+  --card: #FFFFFF;
+  --line: #E4E6EB;
+  --tile: #F4F5F7;
+  --tile-line: #E1E4E9;
+  --chip-line: #D5D9E0;
+  --soft: #FAFAFB;
+  --fg: #15171C;
+  --strong: #000000;
+  --muted: #4F5563;
+  --subtle: #5E6573;
+  --chip-fg: #3A3F4B;
+  --ok-bg: #E3F6EA;
+  --ok-fg: #166534;
+  --inv-bg: #15171C;
+  --inv-fg: #F4F5F7;
+  --inv-muted: #B9BEC9;
+}
+
+/* Same in both themes */
+:root {
+  --accent: #D9622B;     /* your burnt orange */
+  --on-accent: #0B0C0F;  /* text on orange */
+  --radius-card: 24px;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-head: "Space Grotesk", "Inter", sans-serif;
+}
+
+/* =========================================
+   2. BASICS
+   ========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;   /* padding is included in an element's width */
+}
+
 body {
   margin: 0;
-  font-family: Inter, system-ui, sans-serif;
-  background: #0B0C0F;
-  color: #ECEEF2;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+  transition: background 0.25s, color 0.25s;   /* smooth theme switch */
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
 }
 
 a {
   color: inherit;
 }
 
+/* Visible outline for keyboard users (Tab key) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   3. LAYOUT
+   ========================================= */
+
 .page {
   max-width: 1160px;
   margin: 0 auto;
-  padding: 24px;
+  padding: clamp(12px, 3vw, 24px) clamp(12px, 3vw, 24px) 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* =========================================
+   4. NAV BAR
+   ========================================= */
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 40px;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 12px 12px 12px 28px;
+}
+
+.nav-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
 }
 
 .nav-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
-/* NavLink adds the "active" class to the link for the page you're on */
-.nav-links a.active {
-  color: #D9622B;
+.nav-link {
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.nav-link:hover {
+  color: var(--fg);
+}
+
+/* NavLink adds "active" for the page you're on */
+.nav-link.active {
+  color: var(--fg);
+  background: var(--line);
+}
+
+/* =========================================
+   5. BUTTONS
+   ========================================= */
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  background: var(--line);
+  color: var(--fg);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.btn-small {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+/* The round sun/moon button */
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--tile);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-toggle svg {
+  transition: transform 0.4s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(40deg);
+}
+
+/* =========================================
+   6. CARDS
+   ========================================= */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 32px;
+}
+
+/* =========================================
+   7. RESPECT "REDUCE MOTION" SETTINGS
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

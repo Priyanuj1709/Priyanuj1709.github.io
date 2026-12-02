@@ -1,13 +1,15 @@
 import { Link, NavLink } from "react-router";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 export default function Nav() {
   return (
     <nav className="nav">
-      <Link to="/" className="nav-name">Priyanuj</Link>
+      <Link to="/" className="nav-name">Priyanuj Choudhury</Link>
       <div className="nav-links">
-        <NavLink to="/projects">Projects</NavLink>
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/contact" className="nav-cta">Get in touch</NavLink>
+        <NavLink to="/projects" className="nav-link">Projects</NavLink>
+        <NavLink to="/about" className="nav-link">About</NavLink>
+        <ThemeToggle />
+        <Link to="/contact" className="btn btn-primary btn-small">Get in touch</Link>
       </div>
     </nav>
   );
