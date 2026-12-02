@@ -1,0 +1,68 @@
+.detail-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;   /* clips the orange bar to the rounded corners */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.detail-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.detail-bar {
+  height: 5px;
+  background: var(--accent);
+}
+
+.detail-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.detail-title {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.detail-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.detail-result {
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+}
+
+.detail-stack {
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;   /* buttons sit at the bottom of every card */
+  padding-top: 8px;
+}
+
+.detail-soon {
+  font-size: 13px;
+  color: var(--subtle);
+}

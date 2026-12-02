@@ -1,0 +1,159 @@
+.projects-head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(28px, 6vw, 48px);
+}
+
+.projects-title {
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.projects-intro {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 600px;
+}
+
+/* Filter buttons */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.filter {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid var(--chip-line);
+  background: transparent;
+  color: var(--chip-fg);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter:hover {
+  border-color: var(--fg);
+}
+
+.filter.is-active {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+/* White stats bar (dark in light mode) */
+.stats-bar {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-radius: 20px;
+  padding: 20px clamp(20px, 4vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.stat-value {
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--inv-muted);
+}
+
+/* Project cards: two columns on wide screens, one on phones */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+
+/* Earlier work */
+.earlier {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.earlier-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Short orange bar above section headings */
+.bar {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.earlier-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.earlier-intro {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.earlier-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+.earlier-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.earlier-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.earlier-item-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.earlier-item-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}

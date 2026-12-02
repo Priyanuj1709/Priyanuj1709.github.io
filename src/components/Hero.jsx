@@ -1,32 +1,17 @@
-import { Fragment } from "react";
 import { Link } from "react-router";
 import { contact } from "../data/contact.js";
+import AnimatedHeading from "./AnimatedHeading.jsx";
 import "./Hero.css";
 
 const HEADLINE = "Hi, I'm Priyanuj. I build practical LLM applications.";
 
 export default function Hero() {
-  const words = HEADLINE.split(" "); // ["Hi,", "I'm", "Priyanuj.", ...]
-
   return (
     <section className="card hero">
       <span className="badge-ok">● Open to AI roles · UK &amp; Mumbai</span>
 
-      <h1 className="hero-title">
-        {/* Screen readers read this normal sentence... */}
-        <span className="sr-only">{HEADLINE}</span>
-
-        {/* ...while everyone else sees the words animate in one by one */}
-        <span aria-hidden="true">
-          {words.map((word, i) => (
-            <Fragment key={i}>
-              <span className="hero-word" style={{ animationDelay: `${0.25 + i * 0.12}s` }}>
-                {word}
-              </span>{" "}
-            </Fragment>
-          ))}
-        </span>
-      </h1>
+      {/* Word-by-word headline, now from the reusable component */}
+      <AnimatedHeading text={HEADLINE} className="hero-title" />
 
       <p className="hero-summary">
         MSc AI graduate (University of York) who benchmarks, builds and evaluates AI

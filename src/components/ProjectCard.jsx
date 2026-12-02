@@ -6,6 +6,7 @@ import "./ProjectCard.css";
 export default function ProjectCard({ project, className = "" }) {
   // Projects with a case study link to it; others go to the Projects page
   const linkTo = project.hasCaseStudy ? `/projects/${project.slug}` : "/projects";
+  const homeMetrics = project.metrics.filter((m) => m.home);
 
   return (
     <Link to={linkTo} className={`card project-card ${className}`}>
@@ -14,9 +15,9 @@ export default function ProjectCard({ project, className = "" }) {
       <p className="project-summary">{project.summary}</p>
 
       {/* Only show the numbers row if this project has numbers */}
-      {project.metrics.length > 0 && (
+      {homeMetrics.length > 0 && (
         <div className="metrics">
-          {project.metrics.map((m) => (
+          {homeMetrics.map((m) => (
             <span key={m.label} className="metric">
               <strong>{m.value}</strong> {m.label}
             </span>
