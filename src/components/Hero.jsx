@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { Link } from "react-router";
+import { contact } from "../data/contact.js";
 import "./Hero.css";
 
 const HEADLINE = "Hi, I'm Priyanuj. I build practical LLM applications.";
@@ -45,7 +46,7 @@ export default function Hero() {
 
       <div className="hero-actions">
         <Link to="/projects" className="btn btn-primary">View projects</Link>
-        <a href="/Priyanuj_Choudhury_CV.pdf" download className="btn">Download CV ↓</a>
+        <a href={contact.cv} download className="btn">Download CV ↓</a>
       </div>
     </section>
   );

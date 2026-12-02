@@ -1,0 +1,62 @@
+.how {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.how-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.how-title {
+  font-size: clamp(26px, 3.5vw, 36px);
+  font-weight: 700;
+  max-width: 720px;
+}
+
+.how-steps {
+  list-style: none;   /* hide the default 1. 2. 3. numbers; we draw our own */
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.how-step {
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.how-step:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.how-num {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.how-step-title {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.how-step-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}

@@ -22,3 +22,83 @@
   .area-sim    { grid-area: sim; }
   .area-edu    { grid-area: edu; }
 }
+
+/* Row holding "Now building" (wider) and "Leadership" (narrower) */
+.home-row {
+  display: flex;
+  flex-wrap: wrap;   /* stacks on narrow screens */
+  gap: 16px;
+}
+
+.now-building {
+  flex: 3 1 460px;   /* grow 3 parts, never narrower than 460px before wrapping */
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-card);
+  padding: clamp(26px, 5vw, 36px) clamp(22px, 5vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.now-text {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.now-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.now-title {
+  font-size: 36px;
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+.now-desc {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 560px;
+}
+
+/* Dark button on the orange card, the same in both themes */
+.now-btn {
+  background: #0B0C0F;
+  color: #ECEEF2;
+  font-weight: 600;
+}
+
+.leadership {
+  flex: 2 1 300px;   /* grow 2 parts: gives roughly a 60/40 split */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(26px, 5vw, 36px) clamp(22px, 5vw, 32px);
+}
+
+.leadership-num {
+  font-family: var(--font-head);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.leadership-desc {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.leadership-link {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
