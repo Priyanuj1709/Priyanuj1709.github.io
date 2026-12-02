@@ -1,0 +1,50 @@
+# Builds the site and publishes it to GitHub Pages on every push to main
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]      # run whenever you push to main
+  workflow_dispatch:       # also lets you run it manually from the Actions tab
+
+permissions:
+  contents: read           # read your code
+  pages: write             # publish to Pages
+  id-token: write          # prove to Pages that this robot is allowed
+
+concurrency:
+  group: pages
+  cancel-in-progress: true # if you push twice quickly, only the latest publishes
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install libraries
+        run: npm ci
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5
