@@ -336,3 +336,27 @@ main > *:nth-child(n + 5) { animation-delay: 0.3s; }
   font-size: 24px;
   font-weight: 700;
 }
+
+/* =========================================
+   10. CUSTOM CURSOR
+   ========================================= */
+
+/* Normal cursor: off-white arrow. "4 3" is the arrow's tip (the click point). */
+html {
+  cursor: url("/cursors/arrow.svg?v=2") 4 3, auto;
+}
+
+/* Anything clickable: orange ring. "14 14" is its centre. */
+a,
+button,
+select,
+label,
+summary {
+  cursor: url("/cursors/pointer.svg") 14 14, pointer !important;
+}
+
+/* Text boxes keep the normal typing cursor */
+input,
+textarea {
+  cursor: text;
+}
