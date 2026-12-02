@@ -1,12 +1,13 @@
 import { Outlet } from "react-router";
 import Nav from "./Nav.jsx";
+import ScrollToTop from "./ScrollToTop.jsx";
 
 export default function Layout() {
   return (
     <div className="page">
+      <ScrollToTop />
       <Nav />
       <main>
-        {/* Outlet is the slot where the current page appears */}
         <Outlet />
       </main>
     </div>
