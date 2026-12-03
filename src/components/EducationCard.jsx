@@ -11,7 +11,7 @@ export default function EducationCard({ className = "" }) {
           <span className="edu-level"><span className="dot" />Postgraduate · 2024–2025</span>
           <h3 className="edu-title">MSc Artificial Intelligence</h3>
           <span className="edu-uni">University of York, UK</span>
-          <Link to="/projects" className="edu-pill">Dissertation: Bottleneck Simulator →</Link>
+          <Link to="/projects/bottleneck-simulator" className="edu-pill">Dissertation: Bottleneck Simulator →</Link>
         </div>
 
         <div className="edu-divider" />

@@ -48,15 +48,18 @@ export const projects = [
     kind: "MSc dissertation",
     tag: "Research",
     summary:
-      "Factorio-inspired simulation using genetic algorithms and BFS/DFS graph search to find production bottlenecks.",
+      "Factorio-inspired factory simulator that flags bottleneck machines and uses a genetic algorithm to search for better layouts.",
     description:
-      "A Factorio-inspired manufacturing simulation to find production bottlenecks and evaluate throughput.",
+      "My MSc AI dissertation: a Python simulator that runs a production line from a JSON layout, measures every machine, flags bottlenecks with a suggested fix, and evolves layouts with a genetic algorithm.",
     result:
-      "Genetic algorithms with multiple crossover strategies optimise layouts; BFS and DFS analyse production pathways. Dashboards cover utilisation, waiting times and throughput.",
-    metrics: [],
-    stack: ["Python", "Genetic algorithms", "Graph search"],
-    github: null,
-    hasCaseStudy: false,
+      "On the built-in 'bottlenecked' layout it flagged the first two machines as overloaded, with items waiting about 73 and 90 ticks on average. Every run exports a CSV summary, charts and a PDF dashboard.",
+    metrics: [
+      { value: "4", label: "health measures per machine", home: true },
+      { value: "3", label: "GA crossover strategies", home: true },
+    ],
+    stack: ["Python", "Genetic algorithms", "BFS/DFS", "Matplotlib"],
+    github: "https://github.com/Priyanuj1709/manufacturing-bottleneck-simulator",
+    hasCaseStudy: true,
   },
 ];
 

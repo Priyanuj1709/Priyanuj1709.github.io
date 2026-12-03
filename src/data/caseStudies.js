@@ -107,4 +107,59 @@ export const caseStudies = {
     takeaway:
       "Prompt instructions alone weren't reliable. The behaviour I could trust came from checks enforced in code.",
   },
+    "bottleneck-simulator": {
+    kind: "Case study · MSc dissertation",
+    summary:
+      "My MSc AI dissertation at the University of York: a Python tool that simulates a factory production line, detects which machines are holding it back, and uses a genetic algorithm to search for better layouts.",
+    stack: "Python · Genetic algorithms · BFS/DFS · pandas · Matplotlib · Tkinter",
+    stats: [
+      { value: "4", label: "Health measures per machine: utilisation, wait time, starvation and blocking" },
+      { value: "3", label: "Genetic algorithm crossover strategies: one-point, two-point and uniform" },
+      { value: "3 + custom", label: "Built-in test layouts, plus your own layouts as JSON" },
+      { value: "CSV · PNG · PDF", label: "Exported for every run: summary table, charts and a dashboard" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        paras: [
+          "In a production line, one slow or overloaded machine can hold everything else back. Finding these bottlenecks by hand is slow and depends on expert judgement, and so does deciding how to rearrange the line.",
+          "The goal was to simulate a factory, find its bottlenecks automatically, and use AI to search for better layouts.",
+        ],
+        points: [],
+      },
+      {
+        heading: "How it works",
+        paras: [],
+        points: [
+          "Factory layouts are defined in JSON: machines with processing times and power needs, the connections between them, and input sources and output sinks",
+          "A tick-based simulation runs the line, slowing machines down when demand exceeds power capacity",
+          "Each machine is measured for utilisation, average wait time, starvation and blocking",
+          "Rules classify every machine as Overloaded (≥95% utilisation), Underutilised (≤40%), High wait (>5 ticks) or Healthy, each with a suggested fix",
+          "BFS and DFS graph search map the production paths from the source",
+          "A genetic algorithm evolves the connections between machines, using crossover, add/remove-edge mutation and elitism",
+        ],
+      },
+      {
+        heading: "Example result",
+        paras: [
+          "On the built-in 'bottlenecked' layout, where a slow machine sits in the middle of a three-machine line, the simulator flagged the first two machines as Overloaded, with items waiting about 73 and 90 ticks on average, while the last machine was Healthy.",
+          "Every run exports a CSV summary, charts of queue length, utilisation and throughput over time, and a PDF dashboard with each machine's status and suggested fix.",
+        ],
+        points: [],
+      },
+      {
+        heading: "What I'd improve",
+        paras: [
+          "Reviewing the code after submission taught me as much as building it.",
+        ],
+        points: [
+          "I found that reseeding the random generator inside every simulation was freezing the genetic algorithm's search, and fixed it in the public repo",
+          "The fitness function can reward removing connections, so evolved layouts need checking against real output, not just the score",
+          "Items are modelled as flow rates rather than tracked individually, and splitting between branches needs refining",
+        ],
+      },
+    ],
+    takeaway:
+      "A lower score isn't always a better factory. An optimiser is only as good as the measure you give it, so the measure has to reflect the real goal.",
+  },
 };
