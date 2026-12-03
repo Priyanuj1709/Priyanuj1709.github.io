@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { contact } from "../data/contact.js";
+import CopyEmailButton from "../components/CopyEmailButton.jsx";
 import "./Contact.css";
+
 
 export default function Contact() {
   // Where the form is up to: "idle" (ready), "sending", "sent" or "error"
@@ -46,10 +48,13 @@ export default function Contact() {
           </p>
 
           <div className="contact-links">
-            <a href={`mailto:${contact.email}`} className="contact-row">
+                        <div className="contact-row">
               <span className="contact-row-label">Email</span>
-              <span className="contact-row-value">{contact.email}</span>
-            </a>
+              <a href={`mailto:${contact.email}`} className="contact-row-value contact-email-link">
+                {contact.email}
+              </a>
+              <CopyEmailButton className="btn btn-small" />
+            </div>
             <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="contact-row">
               <span className="contact-row-label">LinkedIn</span>
               <span className="contact-row-value">priyanuj-choudhury ↗</span>

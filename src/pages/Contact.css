@@ -237,3 +237,14 @@
   outline-offset: 1px;
   border-color: var(--accent);
 }
+
+/* Email address link: underline on hover so it's clearly clickable */
+.contact-email-link {
+  text-decoration: none;
+}
+
+.contact-email-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
